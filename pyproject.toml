@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retire-tool"
+version = "1.0.0"
+description = "Local inference model-version retirement planner with fault-tolerant draining and event-replay reconciliation"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "retire-tool" }]
+keywords = ["inference", "decommission", "capacity-planning", "replay", "fault-tolerance"]
+# Stdlib only: no runtime dependencies.
+
+[project.scripts]
+retire-tool = "retire_tool.cli:main"
+
+[tool.setuptools]
+packages = ["retire_tool"]
+
+[tool.unittest]
+start-dir = "tests"

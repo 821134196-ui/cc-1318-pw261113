@@ -1,0 +1,110 @@
+{
+  "plan_options": {
+    "target_utilization": 0.75,
+    "ordering": "ops",
+    "w_slack": 0.45,
+    "w_cold_burden": 0.25,
+    "w_age": 0.10,
+    "w_undo": 0.20
+  },
+  "traffic": {
+    "window_seconds": 60,
+    "counts": {
+      "short_text": 3600,
+      "long_text": 480,
+      "vision": 420
+    }
+  },
+  "instances": [
+    {
+      "instance_id": "inst-alpha-a",
+      "model": "tiny-infer",
+      "version": "2.4.1",
+      "endpoint": "127.0.0.1:9101",
+      "age_days": 60,
+      "role": "survivor_anchor",
+      "tags": { "variant": "stable", "note": "当前稳定版通用实例, 容量锚点" },
+      "cold_start": { "count": 40, "total_seconds": 12.0, "last_seconds": 0.3 },
+      "throughput": {
+        "short_text": { "rps": 55.0, "samples": 1200, "mean_latency_s": 0.0182, "p95_latency_s": 0.026, "confidence": 1.0 },
+        "long_text": { "rps": 9.0, "samples": 240, "mean_latency_s": 0.111, "p95_latency_s": 0.18, "confidence": 1.0 },
+        "vision": { "rps": 14.0, "samples": 300, "mean_latency_s": 0.071, "p95_latency_s": 0.11, "confidence": 1.0 }
+      }
+    },
+    {
+      "instance_id": "inst-alpha-b",
+      "model": "tiny-infer",
+      "version": "2.4.1",
+      "endpoint": "127.0.0.1:9102",
+      "age_days": 60,
+      "role": "stable_backup",
+      "tags": { "variant": "stable", "note": "当前稳定版通用实例, 与 alpha-a 共同构成保留容量" },
+      "cold_start": { "count": 40, "total_seconds": 11.2, "last_seconds": 0.28 },
+      "throughput": {
+        "short_text": { "rps": 52.0, "samples": 1180, "mean_latency_s": 0.0192, "p95_latency_s": 0.028, "confidence": 1.0 },
+        "long_text": { "rps": 8.5, "samples": 230, "mean_latency_s": 0.1176, "p95_latency_s": 0.19, "confidence": 1.0 },
+        "vision": { "rps": 13.0, "samples": 290, "mean_latency_s": 0.0769, "p95_latency_s": 0.12, "confidence": 1.0 }
+      }
+    },
+    {
+      "instance_id": "inst-beta-old",
+      "model": "tiny-infer",
+      "version": "1.9.0",
+      "endpoint": "127.0.0.1:9103",
+      "age_days": 540,
+      "role": "disconnect_target",
+      "tags": { "variant": "legacy", "note": "旧版本, 冷启动积累成本最高, 下线首选但过程中断联" },
+      "cold_start": { "count": 200, "total_seconds": 96.0, "last_seconds": 0.46 },
+      "throughput": {
+        "short_text": { "rps": 60.0, "samples": 1500, "mean_latency_s": 0.0167, "p95_latency_s": 0.024, "confidence": 1.0 },
+        "long_text": { "rps": 3.5, "samples": 90, "mean_latency_s": 0.2857, "p95_latency_s": 0.46, "confidence": 0.9 },
+        "vision": { "rps": 4.0, "samples": 100, "mean_latency_s": 0.25, "p95_latency_s": 0.4, "confidence": 0.9 }
+      }
+    },
+    {
+      "instance_id": "inst-gamma-vision",
+      "model": "tiny-infer",
+      "version": "2.4.1",
+      "endpoint": "127.0.0.1:9104",
+      "age_days": 90,
+      "role": "specialist_vision",
+      "tags": { "variant": "visionopt", "note": "视觉输入吞吐 specialist, 约束关键实例" },
+      "cold_start": { "count": 20, "total_seconds": 6.0, "last_seconds": 0.3 },
+      "throughput": {
+        "short_text": { "rps": 18.0, "samples": 400, "mean_latency_s": 0.0556, "p95_latency_s": 0.09, "confidence": 1.0 },
+        "long_text": { "rps": 4.0, "samples": 110, "mean_latency_s": 0.25, "p95_latency_s": 0.4, "confidence": 1.0 },
+        "vision": { "rps": 30.0, "samples": 700, "mean_latency_s": 0.0333, "p95_latency_s": 0.05, "confidence": 1.0 }
+      }
+    },
+    {
+      "instance_id": "inst-delta-long",
+      "model": "tiny-infer",
+      "version": "2.3.0",
+      "endpoint": "127.0.0.1:9105",
+      "age_days": 200,
+      "role": "specialist_long",
+      "tags": { "variant": "longopt", "note": "长文本吞吐 specialist, 约束关键实例" },
+      "cold_start": { "count": 60, "total_seconds": 18.0, "last_seconds": 0.32 },
+      "throughput": {
+        "short_text": { "rps": 20.0, "samples": 450, "mean_latency_s": 0.05, "p95_latency_s": 0.08, "confidence": 1.0 },
+        "long_text": { "rps": 22.0, "samples": 620, "mean_latency_s": 0.0455, "p95_latency_s": 0.07, "confidence": 1.0 },
+        "vision": { "rps": 5.0, "samples": 120, "mean_latency_s": 0.2, "p95_latency_s": 0.32, "confidence": 1.0 }
+      }
+    },
+    {
+      "instance_id": "inst-echo-c",
+      "model": "tiny-infer",
+      "version": "2.4.1",
+      "endpoint": "127.0.0.1:9106",
+      "age_days": 150,
+      "role": "late_reporter",
+      "tags": { "variant": "stable", "note": "通用冗余实例; 下线期间慢请求结果与统计迟到" },
+      "cold_start": { "count": 30, "total_seconds": 9.0, "last_seconds": 0.31 },
+      "throughput": {
+        "short_text": { "rps": 50.0, "samples": 1100, "mean_latency_s": 0.02, "p95_latency_s": 0.03, "confidence": 1.0 },
+        "long_text": { "rps": 8.0, "samples": 210, "mean_latency_s": 0.125, "p95_latency_s": 0.2, "confidence": 1.0 },
+        "vision": { "rps": 12.0, "samples": 260, "mean_latency_s": 0.0833, "p95_latency_s": 0.13, "confidence": 1.0 }
+      }
+    }
+  ]
+}

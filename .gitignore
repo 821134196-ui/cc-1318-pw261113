@@ -32,3 +32,12 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# Python
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# retire_tool run artifacts (generated; examples/ stays tracked)
+retire_output/
+calibration.json
